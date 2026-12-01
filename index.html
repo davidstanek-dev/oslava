@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pozvánka na oslavu</title>
+  <meta name="description" content="Dej nám vědět, jestli dorazíš a který termín ti sedí.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pozvánka na oslavu 🎉">
+  <meta property="og:description" content="Dej nám vědět, jestli dorazíš a který termín ti sedí.">
+  <meta name="theme-color" content="#FAF5EF">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <!-- ====== ÚVOD (texty doplníme) ====== -->
+    <header class="hero">
+      <p class="eyebrow">Pozvánka</p>
+      <h1>Pojďte to s&nbsp;námi oslavit!</h1>
+      <p class="lead">
+        Chystáme oslavu a moc rádi bychom vás u toho měli. Než doladíme detaily,
+        potřebujeme vědět, kdo dorazí a který termín vám sedí.
+      </p>
+      <dl class="facts">
+        <div class="fact">
+          <dt>Kdy</dt>
+          <dd>pátek 8.&nbsp;1. nebo sobota 9.&nbsp;1.&nbsp;2027</dd>
+        </div>
+        <div class="fact">
+          <dt>Kde</dt>
+          <dd>upřesníme</dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- ====== DÁREK (texty a obrázek doplníme) ====== -->
+    <section class="card gift" aria-labelledby="gift-title">
+      <img class="gift-img" src="img/darek.svg" alt="" width="600" height="400">
+      <div class="card-body">
+        <p class="eyebrow">Dárek</p>
+        <h2 id="gift-title">Co bychom si přáli</h2>
+        <p>
+          Místo spousty drobností bychom byli nejradši za jeden společný dárek,
+          na který se můžete složit. Sem přijde jeho popis – co to je a proč
+          zrovna tohle.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====== FORMULÁŘ ====== -->
+    <section class="card form-card" aria-labelledby="rsvp-title">
+      <div class="card-body">
+        <div class="form-intro">
+          <h2 id="rsvp-title">Dej nám vědět</h2>
+          <p class="muted">Zabere to necelou minutu.</p>
+        </div>
+
+        <form id="rsvp" novalidate>
+          <div class="field" data-field="jmeno">
+            <label class="label" for="jmeno">Jméno a příjmení</label>
+            <input id="jmeno" name="jmeno" type="text" autocomplete="name" maxlength="100"
+                   placeholder="např. Jana Nováková" aria-describedby="jmeno-error">
+            <p class="error" id="jmeno-error"></p>
+          </div>
+
+          <fieldset class="field" data-field="termin" aria-describedby="termin-hint termin-error">
+            <legend class="label">Který termín ti vyhovuje?</legend>
+            <p class="hint" id="termin-hint">Když ti sedí oba, zaškrtni oba.</p>
+            <div class="options">
+              <label class="option">
+                <input type="checkbox" name="termin" value="patek">
+                <span class="option-box">
+                  <span class="option-title">Pátek</span>
+                  <span class="option-sub">8. ledna</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="termin" value="sobota">
+                <span class="option-box">
+                  <span class="option-title">Sobota</span>
+                  <span class="option-sub">9. ledna</span>
+                </span>
+              </label>
+              <label class="option option-wide">
+                <input type="checkbox" name="termin" value="nemuze">
+                <span class="option-box">
+                  <span class="option-title">Ani jeden</span>
+                  <span class="option-sub">bohužel ani jeden termín nemůžu</span>
+                </span>
+              </label>
+            </div>
+            <p class="error" id="termin-error"></p>
+          </fieldset>
+
+          <fieldset class="field" data-field="doprovod" id="f-doprovod" aria-describedby="doprovod-error">
+            <legend class="label">Přijdeš sám/sama, nebo s&nbsp;doprovodem?</legend>
+            <div class="options options-stack">
+              <label class="option">
+                <input type="radio" name="doprovod" value="sam">
+                <span class="option-box">
+                  <span class="option-title">Sám / sama</span>
+                  <span class="option-sub">jen já</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="doprovod" value="plus1">
+                <span class="option-box">
+                  <span class="option-title">S doprovodem</span>
+                  <span class="option-sub">já + 1</span>
+                </span>
+              </label>
+            </div>
+            <p class="error" id="doprovod-error"></p>
+          </fieldset>
+
+          <fieldset class="field" data-field="darek" aria-describedby="darek-error">
+            <legend class="label">Přidáš se ke společnému dárku?</legend>
+            <div class="options options-stack">
+              <label class="option">
+                <input type="radio" name="darek" value="spolecny">
+                <span class="option-box">
+                  <span class="option-title">Ano, přispěju</span>
+                  <span class="option-sub">na společný dárek</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="darek" value="individualne">
+                <span class="option-box">
+                  <span class="option-title">Vyřeším po svém</span>
+                  <span class="option-sub">dárek individuálně</span>
+                </span>
+              </label>
+            </div>
+            <p class="error" id="darek-error"></p>
+          </fieldset>
+
+          <div class="field">
+            <label class="label" for="vzkaz">Vzkaz <span class="optional">(nepovinné)</span></label>
+            <textarea id="vzkaz" name="vzkaz" rows="3" maxlength="1000"
+                      placeholder="Cokoli, co bychom měli vědět…"></textarea>
+          </div>
+
+          <!-- past na spamovací roboty: člověk tohle pole nevidí -->
+          <div class="hp" aria-hidden="true">
+            <label>Nevyplňovat <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <button type="submit" class="submit">
+            <span class="submit-label">Odeslat odpověď</span>
+          </button>
+          <p class="form-status" role="alert"></p>
+        </form>
+
+        <div class="thanks" id="thanks" hidden tabindex="-1">
+          <div class="thanks-icon" aria-hidden="true">🎉</div>
+          <h2 class="thanks-title">Díky, máme to zapsané!</h2>
+          <ul class="thanks-summary" id="thanks-summary"></ul>
+          <p class="thanks-demo" id="thanks-demo" hidden>
+            Testovací režim – formulář ještě není napojený na tabulku, nic se neuložilo.
+          </p>
+          <button type="button" class="link-button" id="again">Vyplnit za dalšího hosta</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Odpovědi vidí jen pořadatelé.
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
