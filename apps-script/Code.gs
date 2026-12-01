@@ -9,7 +9,7 @@
  */
 
 const SHEET_NAME = 'Odpovědi';
-const HEADERS = ['Čas', 'Jméno', 'Pátek 8. 1.', 'Sobota 9. 1.', 'Nemůže ani jeden', 'Doprovod', 'Dárek', 'Vzkaz'];
+const HEADERS = ['Čas', 'Jméno', 'Pátek 8. 1.', 'Sobota 9. 1.', 'Nemůže ani jeden', 'S doprovodem', 'Osob', 'Dárek', 'Vzkaz'];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -20,6 +20,9 @@ function doPost(e) {
   const jmeno = clean_(p.jmeno, 100);
   if (!jmeno) return json_({ ok: false, error: 'Chybí jméno.' });
 
+  const nemuze = yesNo_(p.nemuze) === 'ano';
+  const plus1 = p.doprovod === '+1';
+
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -28,8 +31,9 @@ function doPost(e) {
       jmeno,
       yesNo_(p.patek),
       yesNo_(p.sobota),
-      yesNo_(p.nemuze),
-      pick_(p.doprovod, ['sám/sama', '+1']),
+      nemuze ? 'ano' : 'ne',
+      nemuze ? '' : (plus1 ? 'ano' : 'ne'),
+      nemuze ? 0 : (plus1 ? 2 : 1),
       pick_(p.darek, ['společný', 'individuálně']),
       clean_(p.vzkaz, 1000),
     ]);
@@ -50,8 +54,13 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME, 0);
   if (sh.getLastRow() === 0) {
-    sh.appendRow(HEADERS);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    // Textové sloupce jako prostý text – jinak tabulka z „Pátek 8. 1.“ udělá datum.
+    sh.getRange('B:F').setNumberFormat('@');
+    sh.getRange('H:I').setNumberFormat('@');
+    sh.getRange(1, 1, 1, HEADERS.length)
+      .setNumberFormat('@')
+      .setValues([HEADERS])
+      .setFontWeight('bold');
     sh.setFrozenRows(1);
   }
   return sh;
