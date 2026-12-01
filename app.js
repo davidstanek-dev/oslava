@@ -1,6 +1,6 @@
 // Adresa webové aplikace z Google Apps Script (končí na /exec).
 // Dokud je prázdná, formulář běží v testovacím režimu a nic neukládá.
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzuAyPn_b3VUOYryBwgBiBxRfSJN6ca0hZaKk80W4ZVEM-Prs9K3RxmBsSbTTxaQvMo/exec';
 
 const form = document.getElementById('rsvp');
 const submitBtn = form.querySelector('.submit');
